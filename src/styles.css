@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* light and dark colours */
+:root {
+  --ink: #12263a;
+  --paper: #eef1f4;
+  --card: #fff;
+  --line: #d9dfe6;
+  --muted: #5c6b7a;
+  --brass: #c8923a;
+  --go: #1f7a5c;
+  --stop: #b3402f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8eef4;
+    --paper: #0e1822;
+    --card: #16232f;
+    --line: #26384a;
+    --muted: #93a4b5;
+    --brass: #e0a94a;
+    --go: #3dae85;
+    --stop: #e0705d;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink;
+  }
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-brass;
+  }
+}
+
+/* pieces used in many places */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-card p-5;
+  }
+  .btn {
+    @apply inline-block cursor-pointer rounded-xl bg-ink px-4 py-2.5 text-center font-semibold text-paper no-underline disabled:cursor-wait disabled:opacity-60;
+  }
+  .btn-big {
+    @apply mt-3 w-full py-4 text-lg;
+  }
+  .plan {
+    @apply flex cursor-pointer flex-col gap-0.5 rounded-xl border border-line bg-paper p-3.5 text-left text-ink hover:border-brass;
+  }
+  .field {
+    @apply w-full min-w-0 rounded-xl border border-line bg-paper p-3 text-base text-ink;
+  }
+}
