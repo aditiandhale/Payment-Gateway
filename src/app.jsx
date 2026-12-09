@@ -41,7 +41,7 @@ const App = () => {
       <header className="mx-auto flex max-w-4xl items-center px-4 py-3.5">
         <span className="flex items-center gap-2 font-bold">
           <span className="h-3.5 w-3.5 rounded-full border-4 border-brass" />
-          TimeLock Pay
+          Payment Gateway
         </span>
       </header>
       <main className="mx-auto max-w-4xl px-4 pb-12 pt-5">
