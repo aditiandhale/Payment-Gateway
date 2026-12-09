@@ -1,4 +1,4 @@
-# TimeLock Pay
+# Payment Gateway
 
 A demo payment gateway for smart locks. Scan a lock's QR code, pay for a time plan, then lock and unlock as often as you like until the timer runs out. When time ends, the lock shuts until you pay again.
 
@@ -56,13 +56,30 @@ Open the address printed in the terminal (usually `http://localhost:5173`).
 
 ## Testing
 
-**Test payment details** (nothing real is charged):
+**Test payment details** (all payments are simulated, nothing real is charged, and these are fake values for testing only):
 
-| Method | Enter |
+**UPI**
+
+| Field | Example values |
 |---|---|
-| UPI | Any ID, e.g. `test@upi` |
-| Card | Any 16 digits (e.g. `4111 1111 1111 1111`), expiry `12/28`, any 3-digit CVV |
-| Net banking | Pick any bank |
+| UPI ID | `test@upi`, `demo@okaxis`, `user@ybl`, `john@paytm` |
+
+**Card**
+
+| Field | Example values |
+|---|---|
+| Card number | `4111 1111 1111 1111` (Visa), `5555 5555 5555 4444` (Mastercard), `6011 1111 1111 1117` (Discover) |
+| Name | Any name, e.g. `Test User` |
+| Expiry | Any future date, e.g. `12/28` |
+| CVV | Any 3 digits, e.g. `123` |
+
+**Net banking**
+
+| Field | Example values |
+|---|---|
+| Bank | Pick any bank from the list (e.g. SBI, HDFC, ICICI, Axis). No login needed. |
+
+If a field is rejected, check the format: 16 digits for the card, `MM/YY` for expiry, 3 digits for the CVV, and `name@bank` for the UPI ID.
 
 **Test "Time over" quickly:** after paying, press `F12`, open the Console and run:
 
