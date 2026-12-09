@@ -2,6 +2,8 @@ import { useState } from 'react';
 
 const KEY = "timelock_demo_v1";
 
+export const OVER_SECONDS = 10; 
+
 export const LOCKS =  [
         {
             id: "L-101",

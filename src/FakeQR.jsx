@@ -8,7 +8,7 @@ const FakeQR = () => {
         [N - 7, 0],
     ]; // the three big corner squares
     
-    const newFinder = (r, c) => 
+    const nearFinder = (r, c) => 
         finders.some(
             ([fr, fc]) => r >= fr - 1 && r <= fr + 7 && c >= fc - 1 && c <= fc + 7,
         );
@@ -45,4 +45,4 @@ const FakeQR = () => {
   )
 }
 
-export default FakeQR
+export default FakeQR;
