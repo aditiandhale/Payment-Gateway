@@ -71,8 +71,9 @@ export const when = (t) =>
 // What we save: one session PER LOCK, like {"L-101": {...session}, "L-102": {...}}
 const load = () => {
     try { 
-        const d = JSON.parse(localStorage.getItem(KEY)) || {};
-        if (d && d.locks) return d;
+        // const d = JSON.parse(localStorage.getItem(KEY)) || {};
+        // if (d && d.locks) return d;
+        return JSON.parse(localStorage.getItem(KEY) || {});
     } catch {}
     return {};
 }
